@@ -29,7 +29,7 @@ Deploy users should upgrade to the latest 26.0.x release, taking into account an
 
 ## 26
 
-# Version 26.0.5
+# Version 26.0.6
 
 2026 November
 

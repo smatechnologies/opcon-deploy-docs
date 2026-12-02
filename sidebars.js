@@ -60,6 +60,7 @@ module.exports = {
         "administration/servers",
         "administration/audits",
         "administration/settings",
+		"administration/using-ca-issued-certificates",
       ],
     },
     {

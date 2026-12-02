@@ -27,6 +27,40 @@ Deploy 25.x.x is no longer required.
 
 Deploy users should upgrade to the latest 26.0.x release, taking into account any paired ImpEx2 versions. The most recent release is the first entry in the version list below.
 
+## 27
+
+# Version 27.0.0
+
+2027 January
+
+Deploy version 27.0.0 supports CA-issued certificates for the Deploy - ImpEx2 Rest-api connection.
+
+To implement CA-issued certificate connections requires a matching ImpEx2 version that also supports the CA-issued certificates. 
+
+The following list indicates which ImpEx2 Releases support CA-issued certificates.
+
+- OpCon Cloud   (default installation) : ImpEx2 for this OpCon release will not support CA-issued certificates.
+- OpCon 27.0.0  (Release Q1 2027)
+- OpCon 26.0.7  (Release Q1 2027)
+- OpCon 25.0.x  (default installation) : ImpEx2 for this OpCon release will not support CA-issued certificates.
+- OpCon 23.0.x  (default installation) : ImpEx2 for this OpCon release will not support CA-issued certificates.
+
+A CA-issued certificate is required for each ImpEx2 Rest-API server and the associated client certificate is then attached to the Deploy Server definition.
+
+**Migration Considerations**
+
+The installation of Deploy by default supports the existing self-signed certificates.
+CA-issued certificates are enabled by completing the configuration values for ImpEx2 and Deploy. 
+If these values are not defined, the existing self signed certificates will be used.
+
+This means that if version 27.0.0 is installed and no certificate configuration changes made, it will continue to function.
+
+**New Features**
+
+:eight_spoked_asterisk: **CON-2766*** Add support for CA-issued certificates. 
+
+:eight_spoked_asterisk: **CON-2802*** Add Transformation Rule Delete button. 
+
 ## 26
 
 # Version 26.0.6

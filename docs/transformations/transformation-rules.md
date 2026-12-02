@@ -40,7 +40,7 @@ Transformation rules modify a schedule definition during deployment to match the
 
 ## Create/Edit
 
-* The Create/Edit function is used to create new transformation rules or modify existing transformation rules. When selected, the transformation rule editor opens
+* The Create/Edit function is used to create new transformation rules, modify existing transformation rules or delete exsiting transformation rules. When selected, the transformation rule editor opens
 
 * Select the **Add** button to create a new transformation rule or select a transformation rule from the list to make one of the following changes to the rule:
     * Rename
@@ -68,6 +68,10 @@ Transformation rules modify a schedule definition during deployment to match the
 ![Create or Update Transformation Image](../../static/img/edit-transformation-rule-save.png)
 
 * In the transformation rule editor, to create a new rule, select the **Add** button on the right-hand side. To remove a rule, select the **Remove** button on the right-hand side. When all changes have been completed, select Save to update the transformation rule and create the initial or new version
+
+* To delete an existing rule, select the rule and the **Create or edit a transformation** dialog will appear. To delete the rule, select the **Delete** button. 
+It should be noted that a transformation rule can only be deleted if there are no references to rule (in servers and deployments). If the transformation rule is
+active an error message will be displayed.
 
 ## Browse
 

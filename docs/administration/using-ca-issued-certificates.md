@@ -60,7 +60,7 @@ The following optional settings are readable from `config.ini` and from Docker e
 The following command writes the encrypted passwords to `config.ini` and exits:
 
 ```
-SMAOpConImpEx2API.exe --sslCredentials -keystorePassword <pwd> [-keyPassword <pwd>]
+SMAOpConImpEx2API.exe --sslCredentials -keystorePassword `<pwd>` [-keyPassword `<pwd>`]
 ```
 
 ## Deploy

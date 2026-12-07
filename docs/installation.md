@@ -255,11 +255,11 @@ Used with diagram feature and defines the location of the created .dot and .pdf 
 
 ### devOpsOrganization
 
-Used with DevOps integration and consists of the Organization name.
+Used with DevOps integration and consists of the Azure DevOps organization name. Required by the REPO action. Refer to [DevOps integration](batch-devops-integration#repo-action-configuration).
 
 ### devOpsToken
 
-Used with DevOps integration and consists of the PAT (Personal Access Token) of the user that is allowed to access the data in the DevOps repository.
+Used with DevOps integration and consists of the PAT (Personal Access Token) of the user that is allowed to access the data in the DevOps repository. Enter the token as issued by Azure DevOps. The token is not encrypted with the Enterprise Manager encryption tool.
 
 ## Sample Deploy client configuration file
 

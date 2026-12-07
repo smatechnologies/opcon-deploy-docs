@@ -15,7 +15,7 @@ tags:
 The Devops.SMAOpConDeployClient.exe provides integration possibilities with the DevOps environment.
 
 The concept is to create schedules and scripts within an OpCon system, export these created definitions (schedule and script version) and store them in a DevOps repository. 
-These definitions can then be deployed to OpCon systems through Release Pipelines, or directory from a branch in a repository using Deploy.
+These definitions can then be deployed to OpCon systems through Release Pipelines, or directly from a branch in a repository using Deploy.
 
 ![DevOps Extraction Process](../static/img/devops-extraction-process.png)
 
@@ -30,7 +30,7 @@ These files can then be included in a new branch of a local repository, committe
 
 The deployment process uses Deploy to 'push' the definitions to the target system. During this process, the definitions are stored in the Deploy repository as new versions of existing schedules and scripts before they are sent to the target system. If a release tag is provided, the tag will be included in the description field of the Deploy records as well as the deployment information of the schedule and the description of the script version. The current DevOps release version is then visible on the OpCon system.
 
-The schedule and script definitions are generated as artifacts during the release build process and can then be deployed to the required target OpCon system within a release pipeline. The release pipeline includes a trigger mechanism which consists of submitting a JOB ADD request to an OpCon system. The JOB ADD request is passed to the OpCon system through the OpCOn REST-API passing parameters as instance properties. The Job ADD request runs the Devops.SMAOpConDeployClient.exe program using the arguments, which defines the target OpCon system, the filename, an object type (SCHEDULE or SCRIPT) and optionally a release tag.
+The schedule and script definitions are generated as artifacts during the release build process and can then be deployed to the required target OpCon system within a release pipeline. The release pipeline includes a trigger mechanism which consists of submitting a JOB ADD request to an OpCon system. The JOB ADD request is passed to the OpCon system through the OpCon REST-API passing parameters as instance properties. The JOB ADD request runs the Devops.SMAOpConDeployClient.exe program using the arguments, which defines the target OpCon system, the filename, an object type (SCHEDULE or SCRIPT) and optionally a release tag.
 
 It is also possible to push a schedule or script definition from a repository branch to a target OpCon system. The Devops.SMAOpConDeployClient.exe program uses the DevOps REST-API to access the repository information (through the DevopsService), retrieves the schedule or script blob item, creates a temporary file and then completes the deployment process.
 
@@ -57,11 +57,13 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 
 **-b**
 
-* Optional argument required for REPO action. Defines the DevOps branch to retrieve schedule or script definition from
+* Optional argument required for REPO action. Defines the Azure DevOps branch to retrieve the schedule or script definition from
+    * The value must be a branch name
 
 **-d**
     
 * Optional argument that defines a description for the comment field
+    * For a script DEPLOY or REPO action, the description defaults to `DevOps` when the argument is omitted
 
 **-di**	
 
@@ -69,7 +71,7 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 
 **-e**
    
-* Optional argument for DEPLOY action. It defines an environment transformation rule, which can be used to create a unique instance of the schedule in the target system
+* Optional argument for schedule DEPLOY action. It defines an environment transformation rule, which can be used to create a unique instance of the schedule in the target system
 
 **-f**	
 
@@ -77,11 +79,12 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 
 **-i**
 
-* Optional argument for REPO action. Defines the item to retrieve (values `blob`, `repository` or `project`)
+* Optional argument. The value is accepted, but no action uses it
 
 **-ip**	
 
-* Optional argument required for REPO action. Defines the path of the item to retrieve within the branch
+* Optional argument required for REPO action. Defines the path of the folder within the branch that contains the item to retrieve
+    * The value is combined with the -tn value to locate the item. For example, `src/schedules` and `SCH001.json` locate `src/schedules/SCH001.json`
 
 **-o**	
 
@@ -91,6 +94,14 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 
 * Required argument that consists of the password of the user that is defined in the -u argument
     * The password must be encrypted using the encryption tool provided by Enterprise Manager
+
+**-pj**
+
+* Optional argument required for REPO action. Defines the name of the Azure DevOps project that contains the repository
+
+**-r**
+
+* Optional argument required for REPO action. Defines the name of the Azure DevOps repository that contains the schedule or script definition
 
 **-t**	
 
@@ -103,13 +114,16 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 * Required argument that indicates the name of the schedule or script associated with the action
     * schedule EXPORT       Name of the schedule to export. The value is used to create the filename along with a .json extension
     * script EXPORT         Name of the script to export. The value is used to create the filename
-    * schedule DEPLOY/REPO  Name of the schedule to deploy. For REPO, it's the full name of the item in the branch
-    * script DEPLOY/REPO    Name of the script to deploy. For REPO. it's the full name of the item in the branch
+    * schedule DEPLOY       Name of the schedule to deploy
+    * schedule REPO         File name of the item in the folder defined by the -ip argument (for example, `SCH001.json`). The schedule name is read from the definition in the file
+    * script DEPLOY         Name of the script to deploy. The script must exist in the Deploy repository
+    * script REPO           Name of the script to deploy. The value is also the file name of the item in the folder defined by the -ip argument, so the file name must match the script name. The script must exist in the Deploy repository
 
 **-tr**	
 
-* Optional argument that defines any deployment level transformation rules to be included in the DEPLOY function
+* Optional argument for schedule DEPLOY and REPO actions. Defines any deployment level transformation rules to be included in the deployment
     * The value consists of the record IDs separated by commas (e.g., 5,10,15)
+
 **-u**	
 
 * Required argument that defines the user that will perform the action
@@ -127,6 +141,27 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 **-noi**	
 
 * Optional argument for schedule and script EXPORT action. When present does not insert the exported definition into the Deploy database
+
+## REPO action configuration
+
+The REPO action retrieves definitions from Azure DevOps Services at `https://dev.azure.com`. The address is not configurable.
+
+The REPO action requires the following settings in the Deploy client config.ini file. For the file location and the other settings, refer to [Deploy client configuration](installation#deploy-client-configuration).
+
+| Setting | Description |
+|---|---|
+| `devOpsOrganization` | The name of the Azure DevOps organization. This is the `<organization>` portion of `https://dev.azure.com/<organization>` |
+| `devOpsToken` | The Personal Access Token (PAT) of an Azure DevOps user who is allowed to read the repository. Enter the token as issued by Azure DevOps. Unlike the `-p` argument, the token is not encrypted with the Enterprise Manager encryption tool |
+
+The REPO action locates the item to deploy from the following values.
+
+| Azure DevOps element | Defined by |
+|---|---|
+| Organization | `devOpsOrganization` setting in config.ini |
+| Project | `-pj` argument |
+| Repository | `-r` argument |
+| Branch | `-b` argument |
+| Item path | `-ip` argument, followed by `/` and the `-tn` argument |
 
 ## Examples
 
@@ -152,23 +187,36 @@ In the above example, the script definition in the file c:\test\data\scripta is 
 Before deploying the script version to the OpCon system OPCONTST, the script version is first saved in the Deploy repository and the description "REL 22.0.1" is inserted as a comment.  
 
 ```
-C:\test\Deploy\Client\Devops.SMAOpConDeployClient.exe -a "REPO" -t "SCHEDULE" -tn "SCHD001.json" -pj "TSG" -r "SCHEDULE_DEF" -b "develop" -ip "src/schedules" -o "OPCONTST" -d "DEVTEST 1.0" -u admin -p lBsC5ohnSf2P7/Ku81FiGw==
+C:\test\Deploy\Client\Devops.SMAOpConDeployClient.exe -a "REPO" -t "SCHEDULE" -tn "SCH001.json" -pj "TSG" -r "SCHEDULE_DEF" -b "develop" -ip "src/schedules" -o "OPCONTST" -d "DEVTEST 1.0" -u admin -p lBsC5ohnSf2P7/Ku81FiGw==
 ``` 
-In the above example, the schedule definition in the /src/schedules location of the develop branch of the SCHEDULE_DEF repository is deployed to the OpCon System OPCONTST. Before deploying the schedule to the OpCon system OPCONTST,
-the schedule definition is first saved in the Deploy repository and the description "DEVTEST 1.0" is inserted as a comment. When deploying the schedule definition, the comment "DEVTEST 1.0" is attached to the Deployment record as well as the Deployment Information of the schedule. This function requires additional configuration information in the config.ini file. 
+In the above example, the schedule definition in the file SCH001.json in the /src/schedules location of the develop branch of the SCHEDULE_DEF repository in the TSG project is deployed to the OpCon System OPCONTST. Before deploying the schedule to the OpCon system OPCONTST,
+the schedule definition is first saved in the Deploy repository and the description "DEVTEST 1.0" is inserted as a comment. When deploying the schedule definition, the comment "DEVTEST 1.0" is attached to the Deployment record as well as the Deployment Information of the schedule. The REPO action requires the settings described in [REPO action configuration](#repo-action-configuration).
 
 ```
 C:\test\Deploy\Client\Devops.SMAOpConDeployClient.exe -a "REPO" -t "SCRIPT" -tn "scripta" -pj "TSG" -r "SCHEDULE_DEF" -b "develop" -ip "src/scripts" -o "OPCONTST" -d "DEVTEST 1.0" -u admin -p lBsC5ohnSf2P7/Ku81FiGw==
 ``` 
-In the above example, the script definition in the /src/scripts location of the develop branch of the SCHEDULE_DEF repository is deployed to the OpCon System OPCONTST as new script version for scripta. Before deploying the script version to the OpCon system OPCONTST, the definition is first saved in the Deploy repository as a new script version for the script scripta. The description "DEVTEST 1.0" is inserted as a comment. This function requires additional configuration information in the config.ini file. 
+In the above example, the script definition in the file scripta in the /src/scripts location of the develop branch of the SCHEDULE_DEF repository in the TSG project is deployed to the OpCon System OPCONTST as new script version for scripta. Before deploying the script version to the OpCon system OPCONTST, the definition is first saved in the Deploy repository as a new script version for the script scripta. The description "DEVTEST 1.0" is inserted as a comment. The REPO action requires the settings described in [REPO action configuration](#repo-action-configuration).
+
+## Exit codes
+
+Devops.SMAOpConDeployClient.exe returns one of the following exit codes. Use the exit code to determine the result of a pipeline step.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | The action completed successfully |
+| 1 | The action failed. This code is returned for a missing or invalid argument, a failed user login, an item that cannot be retrieved from the repository, and a failed save or deployment |
+| 3 | The config.ini file could not be read |
+| 6 | Logging could not be initialized |
 
 ## Exception handling
 
 | Error or symptom | Meaning | How to fix it |
 |---|---|---|
-| REST API authentication failure when using REPO action | The DevOps project name (`-pj`), repository name (`-r`), or credentials supplied in the config.ini file are invalid or do not have access to the repository | Verify the project and repository names are correct and that the credentials configured for the DevOps REST API in config.ini are valid |
-| EXPORT fails because the schedule or script does not exist in the Deploy repository | The schedule or script named in `-tn` was not found in the Deploy repository, preventing the export from completing | Confirm the schedule or script name is correct and that it has been previously imported into the Deploy repository |
-| REPO action fails because the specified branch does not exist | The branch supplied via `-b` cannot be found in the DevOps repository | Check that the branch name is spelled correctly and that it exists in the target DevOps repository before running the REPO action |
+| `Missing arguments for REPO ACTION request` | The `-r`, `-pj`, `-b`, or `-ip` argument was not supplied. The message names the missing argument | Supply all four arguments with the REPO action |
+| `The item (...) could not be found in the repository (...) in Branch (...)` | Azure DevOps reported that the item was not found | Verify the `-pj`, `-r`, and `-b` values, and verify that the `-ip` and `-tn` values combine to the path of an item that exists in the branch |
+| `Step Completion Code (200) does not match return code (...)` | Azure DevOps returned a response other than success or not found. The return code in the message is the HTTP status code that Azure DevOps returned | Verify the `devOpsOrganization` and `devOpsToken` settings in config.ini, and verify that the token is valid and allowed to read the repository |
+| `Schedule export failed` or `Script export failed` | The EXPORT action could not extract the schedule or script from the OpCon system defined in `-o`, or could not save it. The message includes the reason | Confirm that the name in `-tn` exists on the source OpCon system and, for a script, that the version in `-v` exists |
+| `Script deploy failed` | A script DEPLOY or REPO action could not complete. The message includes the reason. One cause is that the script named in `-tn` does not exist in the Deploy repository | Confirm that the script exists in the Deploy repository before deploying a new version of it |
 
 ## Key terms
 
@@ -176,7 +224,7 @@ In the above example, the script definition in the /src/scripts location of the 
 
 **DEPLOY action** — the `Devops.SMAOpConDeployClient.exe` action that reads a schedule or script artifact file produced during a release pipeline build, saves it as a new version in the Deploy repository, and then deploys it to the specified target OpCon system; an optional release tag can be recorded in the deployment record and schedule documentation.
 
-**REPO action** — the `Devops.SMAOpConDeployClient.exe` action that retrieves a schedule or script definition directly from a specified branch and path in a DevOps repository using the DevOps REST API, saves it as a new version in the Deploy repository, and deploys it to the target OpCon system.
+**REPO action** — the `Devops.SMAOpConDeployClient.exe` action that retrieves a schedule or script definition directly from a specified branch and path in an Azure DevOps repository using the Azure DevOps REST API, saves it as a new version in the Deploy repository, and deploys it to the target OpCon system.
 
 **Related topics:**
 

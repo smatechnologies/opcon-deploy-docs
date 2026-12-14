@@ -12,13 +12,12 @@ tags:
 **Theme:** Build  
 **Who Is It For?** Automation Engineer
 
-The Devops.SMAOpConDeployClient.exe provides integration possibilities with the DevOps environment.
+The Devops.SMAOpConDeployClient.exe provides integration possibilities with the Azure DevOps environment.
 
 The concept is to create schedules and scripts within an OpCon system, export these created definitions (schedule and script version) and store them in a DevOps repository. 
 These definitions can then be deployed to OpCon systems through Release Pipelines, or directory from a branch in a repository using Deploy.
 
 ![DevOps Extraction Process](../static/img/devops-extraction-process.png)
-
 
 The extraction part of the integration is to export the schedule and script definitions from the development OpCon system and store them in a branch of a local DevOps repository. During this process, the extracted information is first saved into the Deploy repository, creating new versions of the schedule and script. If the schedule does not exist in Deploy repository, a new schedule definition is created. If the script does not exist, the script is inserted into the Deploy repository and all the script versions stored.
 
@@ -57,7 +56,7 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 
 **-b**
 
-* Optional argument required for REPO action. Defines the DevOps branch to retrieve schedule or script definition from
+* Optional argument required for REPO action. Defines the DevOps branch to retrieve schedule or script definition from (i.e `Azure Devops <organization>/<project>/Repos/Files/<repository>/<branch>`)
 
 **-d**
     
@@ -92,6 +91,15 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 * Required argument that consists of the password of the user that is defined in the -u argument
     * The password must be encrypted using the encryption tool provided by Enterprise Manager
 
+**-pj**	
+
+* Optional argument required for REPO action. Defines the name of the project that contains the repository that contains the workflow definition (i.e `Azure Devops <organization>/<project>/<repository>`)
+
+**-r**	
+
+* Optional argument required for REPO action. Defines the name of the repository that contains the workflow definition (i.e `Azure Devops <organization>/<project>/Repos/Files/<repository>`)
+
+
 **-t**	
 
 * Required argument that indicates the object type associated with the action
@@ -110,6 +118,7 @@ Devops.SMAOpConDeployClient.exe supports the following arguments:
 
 * Optional argument that defines any deployment level transformation rules to be included in the DEPLOY function
     * The value consists of the record IDs separated by commas (e.g., 5,10,15)
+
 **-u**	
 
 * Required argument that defines the user that will perform the action

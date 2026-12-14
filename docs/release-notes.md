@@ -63,6 +63,22 @@ This means that if version 27.0.0 is installed and no certificate configuration 
 
 ## 26
 
+# Version 26.0.7
+
+2026 December
+
+Deploy version 26.0.7 contains upgrades for vulnerabilities.
+
+**Migration Considerations**
+
+**Vulnerabilities**
+
+:eight_spoked_asterisk: **CON-3187*** CVE-2026-114938 dubbed "Java4Shell," update embedded JDK to fixed version.
+
+**New Features**
+
+**Fixes**
+
 # Version 26.0.6
 
 2026 November

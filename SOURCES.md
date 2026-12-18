@@ -76,6 +76,8 @@ The automation was installed on 2026-12-18. The newest release in the release no
 **Released but not yet in the release notes.** These are left out of the ledger, so the first run
 documents them, oldest first. The refresh removes each line once it is documented.
 
+*None remaining: 26.0.6 and 26.0.7 were documented on 2026-12-18.*
+
 
 The pages were **not** re-verified against the latest release at install. A full check does
 that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --full`).
@@ -87,7 +89,28 @@ that, and runs only when someone asks for it (`run-refresh.sh --repo <name> --fu
 Rewritten by each weekly full check: doc-impacting changes on `develop` that no release
 contains yet. Early warning for writers, not documentation.
 
-*None recorded yet.*
+Checked 2026-12-18 at 26.0.7 (`26.0.7..origin/develop`, 3 commits):
+
+- (no ticket, 6adf8f69e8) Database install: when the opcondeploy login already exists but the
+  database is new, the install now creates the database user before adding role memberships, so
+  it no longer fails. Likely page: `docs/release-notes.md` only.
+- (no ticket, 4650c015d7) Database backup scripts write to the SQL Server instance's default backup
+  folder unless `DeployBackupDirectory` is set; the installer writes the fully qualified server
+  name for the Deploy database server and keeps the stored instance on upgrade. Likely pages:
+  `docs/installation.md`, `docs/release-notes.md`.
+- CON-3042: CI only, no doc impact.
+
+**Removed from `docs/` as unreleased (restore when 27.0.0 ships).** Both changes are only on
+`origin/feature/27.0.0-Develop`: in no release, and not yet on `develop`. The text is in git
+history at 7ba4302 / 363fbcc / 4789789 in this repo.
+
+- CON-2766 (CA-issued certificates for the Deploy - ImpEx2 connection): the whole page
+  `docs/administration/using-ca-issued-certificates.md` (ImpEx2 `web.ssl.keystore.*` settings,
+  `--sslCredentials`, migration steps) and its `sidebars.js` entry under Administration.
+- CON-2802 (Delete button for transformation rules): in `docs/transformations/transformation-rules.md`,
+  the Create/Edit bullet said it can also "delete exsiting transformation rules", and a bullet
+  described selecting **Delete** in the **Create or edit a transformation** dialog, allowed only
+  when no server or deployment references the rule. At 26.0.7 the editor refuses every delete.
 
 ## Delta history
 

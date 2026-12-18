@@ -95,6 +95,8 @@ Deploy version 26.0.6 contains upgrades for vulnerabilities.
 
 **Fixes**
 
+:white_check_mark: An upgrade where no password is entered for the opcondeploy database user now completes and keeps the existing opcondeploy password, instead of failing during the database step.
+
 ## Version 26.0.5
 
 2026 October

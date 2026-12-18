@@ -22,6 +22,7 @@ release, and the next run documents it. The refresh adds each version it documen
 **Never remove one**: the run would document that release again.
 
 <!-- release-ledger:start -->
+26.0.6
 26.0.5
 26.0.4
 26.0.3
@@ -74,7 +75,6 @@ The automation was installed on 2026-12-18. The newest release in the release no
 **Released but not yet in the release notes.** These are left out of the ledger, so the first run
 documents them, oldest first. The refresh removes each line once it is documented.
 
-- `26.0.6` (26.0.6, 2026-11-23)
 - `26.0.7` (26.0.7, 2026-12-14)
 
 The pages were **not** re-verified against the latest release at install. A full check does
@@ -94,7 +94,11 @@ contains yet. Early warning for writers, not documentation.
 Newest first. One entry per release documented: the release, its previous release, the pages
 changed and the tickets behind them, and the tickets judged to have no doc impact.
 
-*None yet.*
+- 2026-12-18 — **26.0.6** (previous: 26.0.5). Changed: `docs/release-notes.md` (added a Fixes entry
+  to the existing 26.0.6 section: an upgrade with no opcondeploy password entered keeps the existing
+  password instead of failing; commit b1f0d3dc77, no ticket key). The existing CON-2953 entry
+  matches the delta (JVM option disabling Base64 intrinsics in every shipped executable). No other
+  page states the changed behavior. No doc impact: version bump.
 
 ## Coverage
 
